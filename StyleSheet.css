@@ -1,0 +1,531 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif
+}
+
+header{
+    font-family: 'Montserrat'
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: #2c3e50; 
+    color: #ecf0f1;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Brand/Logo Styling */
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+/* Navigation Links Styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Link Hover Effect */
+.nav-links a:hover {
+    background-color: #3498db; /* Blue highlight on hover */
+    color: #fff;
+}
+
+/* Hamburger Menu Icon */
+.menu-toggle {
+    display: none; /* Desktop par hide karein */
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #ecf0f1;
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; 
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px; 
+        left: 0;
+        background-color: #34495e; 
+        text-align: center;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .nav-links a {
+        font-size: 1.2rem;
+    }
+}
+
+#hero {
+    background-color: #2c3e50; 
+    color: #ecf0f1; 
+    height: 100vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-container {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem; 
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #3498db; 
+    font-weight: 400;
+}
+
+.hero-description {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.6;
+}
+
+
+.hero-cta .btn {
+    text-decoration: none;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 5px;
+    margin: 0 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #3498db; /* Blue */
+}
+
+.btn-primary:hover {
+    background-color: #ffffff; 
+    color: #0a0000;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ecf0f1; /* Light border */
+}
+
+.btn-secondary:hover {
+    background-color: #ecf0f1;
+    color: #0a0000; 
+    transform: translateY(-2px);
+}
+
+
+
+.hero-socials {
+    margin-top: 2rem;
+}
+
+.hero-socials a {
+    color: #ecf0f1;
+    font-size: 1.8rem; 
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.hero-socials a:hover {
+    color: #3498db; 
+}
+
+#hero {
+    background-image: url('URL_OF_YOUR_IMAGE.jpg'); /* Yahan apni image ka URL paste karein */
+    background-size: cover; /* Image ko poore section mein cover karne ke liye */
+    background-position: center center; /* Image ko center mein align karein */
+    background-repeat: no-repeat; /* Image repeat na ho */
+    background-color: #2c3e50; /* Fallback color agar image load na ho ya opacity kam ho */
+    color: #ecf0f1;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative; /* Gradient overlay ke liye zaroori */
+    overflow: hidden; /* Agar content overflow ho to theek kare */
+}
+
+/* Image ke upar ek dark overlay jisse text saaf dikhe */
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Black overlay with 60% opacity */
+    z-index: 1; /* Text se peeche rahe */
+}
+
+.hero-container {
+    max-width: 800px;
+    position: relative; /* Overlay ke upar aane ke liye */
+    z-index: 2; /* Overlay se aage rahe */
+}
+
+/* Baaki ka hero section CSS jaisa hai waisa hi rahega */
+/* --- Typography --- */
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+/* --- Projects Section Styling --- */
+
+#projects {
+    padding: 60px 0;
+    background-color: #f4f4f9; /* Light grey background to separate sections */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 40px;
+    color: #2c3e50;
+}
+
+/* --- Project Grid Layout --- */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* --- Project Card Styling --- */
+
+.project-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-content p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* --- Tech Stack Pills --- */
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tech-stack span {
+    background-color: #e0eafc; /* Light blue background */
+    color: #3498db; /* Blue text */
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: bold;
+}
+
+/* --- About Me Section Styling --- */
+
+#about {
+    padding: 60px 0;
+    background-color: #fff; /* White background to stand out */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* --- Image Styling --- */
+.about-image {
+    flex-basis: 35%; /* Takes up about 35% of the width */
+    max-width: 350px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 50%; /* Makes the image circular */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* --- Text Styling --- */
+.about-text {
+    flex-basis: 65%; /* Takes up about 65% of the width */
+}
+
+.about-text h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.about-text .btn-primary {
+    text-decoration: none;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    background-color: #3498db;
+    display: inline-block;
+}
+
+.about-text .btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .about-image {
+        margin-bottom: 30px;
+        max-width: 280px;
+    }
+}
+
+/* --- Project Links (Buttons) --- */
+
+.project-links {
+    display: flex;
+    gap: 10px;
+}
+
+.project-links .btn {
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.project-links .btn-primary {
+    background-color: #3498db;
+}
+
+.project-links .btn-primary:hover {
+    background-color: #2980b9;
+}
+
+.project-links .btn-secondary {
+    background-color: #7f8c8d; /* Grey color for source code */
+}
+
+.project-links .btn-secondary:hover {
+    background-color: #6c7a7b;
+}
+/* --- Contact Section Styling --- */
+
+#contact {
+    padding: 60px 0;
+    background-color: #2c3e50; /* Using the dark theme color */
+    color: #ecf0f1;
+    text-align: center;
+}
+
+#contact .section-title {
+    color: #fff; /* White title on dark background */
+}
+
+.contact-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+.contact-info {
+    margin-bottom: 30px;
+}
+
+.contact-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid #3498db;
+    border-radius: 50px; /* Pill shape */
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.contact-link:hover {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.contact-link i {
+    margin-right: 10px; /* Space between icon and text */
+}
+
+/* Re-using and adjusting the social links style */
+.contact-socials a {
+    color: #ecf0f1;
+    font-size: 2rem;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.contact-socials a:hover {
+    color: #3498db; 
+}
+
+/* --- Footer Section Styling --- */
+
+footer {
+    background-color: #2c3e50; /* Same dark color as the contact section */
+    color: #a9b7c6; /* A slightly softer white for the text */
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer-socials {
+    margin-bottom: 15px;
+}
+
+
+.footer-socials a {
+    color: #ecf0f1;
+    font-size: 1.8rem;
+    margin: 0 12px;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #3498db; 
+}
+
+.copyright {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    margin: 0;
+}
